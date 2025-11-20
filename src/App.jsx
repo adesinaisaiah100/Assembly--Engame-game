@@ -98,6 +98,7 @@ if(isGameWon){
       <button
         onClick={() => handleGuess(item)}
         disabled= {isGameOver}
+        aria-label = {item}
         className={clsx('keyBoard', { 'right-word': isCorrect, 'wrong-word' :isWrong })} // Conditionally apply classname
       >
         {item.toUpperCase()}
@@ -118,7 +119,7 @@ if(isGameWon){
     height={height}
     />}
       <AssemblyEndgame />
-      <div className="statusCon">{status}</div>
+      <div className="statusCon" aria-live="polite">{status}</div>
       <div className="sectionContainer">
         <section className='langContainer'>
           {languageList}
